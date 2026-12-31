@@ -11,4 +11,6 @@ The exchange engine, room rules, interface, geometric motifs and application cod
 | Lucide React icons | [ISC and bundled icon notices](licenses/Lucide.txt) |
 | qrcode.react | [ISC](licenses/QRCode.txt) |
 
+The [competition video](https://youtu.be/6sKZvT3dDC4) uses original screen recordings from this application, an English voice generated for this project, and no music. The four-reader demonstration labels simulated replies. The sequence with three browser sessions used Amplify’s local PostgreSQL stack. See the [English captions](video/ShelfKnot.en.srt) or [简体中文字幕](video/ShelfKnot.zh-CN.srt).
+
 Each dependency remains under its own license. Resolved versions are in [package-lock.json](../package-lock.json). The standalone HTML embeds its relevant license notices. No third-party book covers, external book database or soundtrack is required.

@@ -2,9 +2,11 @@
 
 **When two can’t trade, three can.** ShelfKnot helps a book club work out who gets which book, collect a fresh yes when the plan changes, and record what actually changed hands.
 
-[中文说明](docs/zh-CN.md) · [How the matcher works](docs/matching.md) · [Build and test evidence](docs/evidence/README.md)
+[Watch the 1:55 demo](https://youtu.be/6sKZvT3dDC4) · [中文说明](docs/zh-CN.md) · [How the matcher works](docs/matching.md) · [Build and test evidence](docs/evidence/README.md)
 
 ![Mina, Theo and Jun can exchange three books even though no pair matches. Eli waits.](docs/images/02-loop.webp)
+
+The short film has English and Simplified Chinese captions. Jump to [the three-person exchange](https://youtu.be/6sKZvT3dDC4?t=33), [a live room on three browsers](https://youtu.be/6sKZvT3dDC4?t=76) or [the choice that changes the ending](https://youtu.be/6sKZvT3dDC4?t=96).
 
 ## Try the yellow book
 

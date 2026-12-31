@@ -2,7 +2,7 @@
 
 四名读者各带一本书。两两互换时，没有任何一对能成交。允许三个人围成一圈，每人都可以拿到自己的首选。有人临时离开时，能不能继续，取决于读者当初真正勾选了什么。
 
-[English README](../README.md) · [算法与推导](matching.md) · [构建及测试记录](evidence/README.md)
+[演示视频，含中英文字幕](https://youtu.be/6sKZvT3dDC4) · [English README](../README.md) · [算法与推导](matching.md) · [构建及测试记录](evidence/README.md)
 
 ## 先试两种结局
 

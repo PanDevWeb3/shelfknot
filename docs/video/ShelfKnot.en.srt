@@ -1,0 +1,175 @@
+1
+00:00:00,450 --> 00:00:02,400
+Watch the yellow book.
+
+2
+00:00:02,600 --> 00:00:05,660
+Four readers show up to a book swap.
+
+3
+00:00:05,920 --> 00:00:07,800
+Everyone wants something,
+
+4
+00:00:07,860 --> 00:00:10,220
+but no two people can trade.
+
+5
+00:00:10,720 --> 00:00:12,520
+This is ShelfKnot.
+
+6
+00:00:12,600 --> 00:00:14,980
+I made it for the AWS
+
+7
+00:00:15,020 --> 00:00:17,500
+Amplify Your Ideas Competition.
+
+8
+00:00:17,900 --> 00:00:20,280
+Mina brings Blue Hour.
+
+9
+00:00:20,450 --> 00:00:22,980
+Her first pick is The Orchard.
+
+10
+00:00:23,050 --> 00:00:25,920
+But she’d also be happy with Paper Birds.
+
+11
+00:00:26,100 --> 00:00:28,550
+Theo wants Blue Hour.
+
+12
+00:00:28,650 --> 00:00:32,050
+Jun and Eli both want Red Moon.
+
+13
+00:00:32,180 --> 00:00:33,770
+Let’s try a group swap.
+
+14
+00:00:33,810 --> 00:00:36,540
+Three readers get their first choice.
+
+15
+00:00:36,790 --> 00:00:38,300
+Follow the books.
+
+16
+00:00:38,500 --> 00:00:40,230
+Mina gives to Theo,
+
+17
+00:00:40,360 --> 00:00:41,910
+Theo to Jun,
+
+18
+00:00:42,040 --> 00:00:44,180
+and Jun back to Mina.
+
+19
+00:00:44,360 --> 00:00:45,770
+Eli waits.
+
+20
+00:00:45,850 --> 00:00:48,360
+Now Jun has to leave.
+
+21
+00:00:48,550 --> 00:00:50,880
+Remember that yellow book?
+
+22
+00:00:51,000 --> 00:00:52,530
+Eli can step in,
+
+23
+00:00:52,660 --> 00:00:55,280
+because Mina actually picked it.
+
+24
+00:00:55,730 --> 00:00:58,940
+On Mina’s phone, the deal has changed.
+
+25
+00:00:59,050 --> 00:01:02,430
+She’ll still give Blue Hour to Theo.
+
+26
+00:01:02,540 --> 00:01:05,860
+She’ll get Paper Birds from Eli.
+
+27
+00:01:06,400 --> 00:01:09,050
+The other two replies here are simulated.
+
+28
+00:01:09,150 --> 00:01:11,100
+Mina can say no.
+
+29
+00:01:11,160 --> 00:01:12,650
+Then she agrees.
+
+30
+00:01:12,950 --> 00:01:15,450
+The host can start the handoff.
+
+31
+00:01:15,750 --> 00:01:19,540
+In a live club, each reader joins by link
+
+32
+00:01:19,600 --> 00:01:21,420
+and makes private picks.
+
+33
+00:01:21,500 --> 00:01:24,330
+Everyone answers on their own device.
+
+34
+00:01:24,400 --> 00:01:26,520
+A yes is a promise.
+
+35
+00:01:26,630 --> 00:01:29,110
+Receiving a book takes a separate tap.
+
+36
+00:01:29,160 --> 00:01:31,280
+Once the first handoff starts,
+
+37
+00:01:31,360 --> 00:01:34,140
+any problem in that loop calls for a pause
+
+38
+00:01:34,230 --> 00:01:35,970
+and a human check.
+
+39
+00:01:36,220 --> 00:01:39,540
+Now try changing just one thing.
+
+40
+00:01:39,660 --> 00:01:41,810
+Uncheck Paper Birds.
+
+41
+00:01:41,980 --> 00:01:44,440
+Let Jun leave again.
+
+42
+00:01:44,520 --> 00:01:47,000
+This time, there’s no swap.
+
+43
+00:01:47,550 --> 00:01:49,100
+You keep your book
+
+44
+00:01:49,120 --> 00:01:51,590
+unless there’s another one you’re happy to take home.
