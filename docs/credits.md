@@ -13,6 +13,16 @@ The Friday Book Club role cards pair the original book jackets with stills of th
 | Lucide React icons | [ISC and bundled icon notices](licenses/Lucide.txt) |
 | qrcode.react | [ISC](licenses/QRCode.txt) |
 
-The [competition video](https://youtu.be/6sKZvT3dDC4) uses original screen recordings from this application, an English voice generated for this project, and no music. The four-reader demonstration labels simulated replies. The sequence with three browser sessions used Amplify’s local PostgreSQL stack. See the [English captions](video/ShelfKnot.en.srt) or [简体中文字幕](video/ShelfKnot.zh-CN.srt).
+## Film and walkthrough
+
+The [competition film](https://youtu.be/j_39NwCPupE) is an original 3D animation made for ShelfKnot. The characters, set and physical book handoffs were modeled and animated in Blender. The screens are captures from three isolated sessions on a local production build using Amplify’s local PostgreSQL backend. Tap cues, highlighted arrows and reader labels are part of the edit. The temporary invitation is obscured. The voices, original instrumental score and sound effects were AI-generated for this production. The fictional story illustrates a workflow. No participant testimony or real-world success rate is implied.
+
+[English film captions](video/ShelfKnot-story.en.srt) · [故事片中文字幕](video/ShelfKnot-story.zh-CN.srt)
+
+The [four-reader walkthrough](https://youtu.be/6sKZvT3dDC4) uses screen recordings from the app, a generated English voice and no music. The solo demo labels simulated replies. Its live-room segment used three separate browser sessions with Amplify’s local PostgreSQL backend.
+
+[English walkthrough captions](video/ShelfKnot.en.srt) · [四人功能演示中文字幕](video/ShelfKnot.zh-CN.srt)
+
+## Dependencies
 
 Each dependency remains under its own license. Resolved versions are in [package-lock.json](../package-lock.json). The standalone HTML embeds its relevant license notices. No third-party book covers, external book database or soundtrack is required.

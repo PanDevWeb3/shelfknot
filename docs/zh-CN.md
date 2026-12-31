@@ -1,14 +1,20 @@
 # ShelfKnot 换书会
 
-四名读者各带一本书。两两互换时，没有任何一对能成交。允许三个人围成一圈，每人都可以拿到自己的首选。有人临时离开时，能不能继续，取决于读者当初真正勾选了什么。
+Mina 想读 Jun 的《果园》，Jun 想读 Theo 的《红月》，Theo 想读 Mina 的《蓝色时刻》。谁也没法两两互换。ShelfKnot 找出三人换书的办法，让每个人先核对交接对象、再同意换书，最后单独确认收书。
 
-[演示视频，含中英文字幕](https://youtu.be/6sKZvT3dDC4) · [English README](../README.md) · [算法与推导](matching.md) · [构建及测试记录](evidence/README.md)
+[67 秒故事片，含中英文字幕](https://youtu.be/j_39NwCPupE) · [四人功能演示](https://youtu.be/6sKZvT3dDC4) · [English README](../README.md) · [算法与推导](matching.md) · [构建及测试记录](evidence/README.md)
+
+[![Mina、Theo 和 Jun 各自拿到了最想读的书](images/friday-film.webp)](https://youtu.be/j_39NwCPupE)
+
+直接看[三人选书](https://youtu.be/j_39NwCPupE?t=16)、[多人匹配](https://youtu.be/j_39NwCPupE?t=23)或[当面换书](https://youtu.be/j_39NwCPupE?t=41)。角色是原创动画人物。手机画面来自三个独立的浏览器会话，使用本机 Amplify PostgreSQL 数据库。
 
 ## 三人换书
 
-从左上角菜单选「试试三人换书」，或打开 `/?table=friday&lang=zh`。Mina 想要《果园》，Theo 想要《蓝色时刻》，Jun 想要《红月》。点「寻找多人交换」，再请三人确认。扮演 Mina，核对交给 Theo 的书和 Jun 给你的书，再同意、交接、确认收到。另两人的回复由系统模拟。重置后再试一次，这回让 Jun 提前离场，看看还能不能交换。
+从左上角菜单选「试试三人换书」，或打开 `/?table=friday&lang=zh`。Mina 想要《果园》，Theo 想要《蓝色时刻》，Jun 想要《红月》。点「寻找多人交换」，[看清三支箭头的方向](images/17-friday.webp)，再请三人确认。扮演 Mina，核对交给 Theo 的书和 Jun 给你的书，再同意、交接、确认收到。另两人的回复由系统模拟。重置后再试一次，这回让 Jun 提前离场，看看还能不能交换。
 
-![三本书的传递方向，等待三人确认](images/17-friday.webp)
+![三人交接页与动画场景对照。Mina 把书给 Theo，Theo 把书给 Jun，Jun 把书给 Mina。](images/friday-phones-zh.webp)
+
+上半部分是三个独立会话里的交接提示。下方对应动画里每个人把书递给下一位的镜头。
 
 三个人在场时，打印一张 [中文角色卡](club/ShelfKnot-Friday-zh.pdf) 或 [English role cards](club/ShelfKnot-Friday-en.pdf)。每人留下角色卡，按卡片上的英文书名登记。可以用一个联网房间和三台手机，也可以用单人演示排练。全员同意并开始交接后，按箭头传书卡，拿到再点「我已收到这本书」。
 

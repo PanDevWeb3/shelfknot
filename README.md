@@ -1,24 +1,28 @@
 # ShelfKnot
 
-**When two can’t trade, three can.** ShelfKnot helps a book club work out who gets which book, collect a fresh yes when the plan changes, and record what actually changed hands.
+**When two can’t trade, three can.** Mina wants Jun’s book. Jun wants Theo’s. Theo wants Mina’s. ShelfKnot helps a small book club find that exchange, get each reader’s agreement and record which books actually changed hands.
 
-[Watch the 1:55 demo](https://youtu.be/6sKZvT3dDC4) · [中文说明](docs/zh-CN.md) · [How the matcher works](docs/matching.md) · [Build and test evidence](docs/evidence/README.md)
+[Watch the 67-second film](https://youtu.be/j_39NwCPupE) · [中文说明](docs/zh-CN.md) · [How the matcher works](docs/matching.md) · [Build and test evidence](docs/evidence/README.md)
 
-![Mina, Theo and Jun can exchange three books even though no pair matches. Eli waits.](docs/images/02-loop.webp)
+[![Friday Book Club. Mina holds The Orchard, Theo has Blue Hour and Jun has Red Moon.](docs/images/friday-film.webp)](https://youtu.be/j_39NwCPupE)
 
-The short film has English and Simplified Chinese captions. Jump to [the three-person exchange](https://youtu.be/6sKZvT3dDC4?t=33), [a live room on three browsers](https://youtu.be/6sKZvT3dDC4?t=76) or [the choice that changes the ending](https://youtu.be/6sKZvT3dDC4?t=96).
+Jump to [the private picks](https://youtu.be/j_39NwCPupE?t=16), [the three-way match](https://youtu.be/j_39NwCPupE?t=23) or [the books changing hands](https://youtu.be/j_39NwCPupE?t=41). The animated readers use real screens from three separate browser sessions. English and Simplified Chinese captions are available.
 
 ## Play the Friday Book Club swap
 
 Tap the ShelfKnot logo and choose **Try the three-reader swap**, or start at `/?table=friday`. Mina wants *The Orchard*, Theo wants *Blue Hour* and Jun wants *Red Moon*. Only those three books are on the table. You can change the picks by selecting any reader’s cover.
 
-Choose **Find a group swap**, then **Ask all three to confirm**. [On Mina’s phone](docs/images/19-friday-consent.webp), check that your book goes to Theo and the book you want comes from Jun. The other two replies are simulated. Accept the swap, start the handoff, then choose **I received my book**. The final count is three receipts. Reset and try a dropout before approval to see why this table has no fallback.
+Choose **Find a group swap**, [check the three arrows](docs/images/17-friday.webp), then tap **Ask all three to confirm**. [On Mina’s phone](docs/images/19-friday-consent.webp), check that your book goes to Theo and the book you want comes from Jun. The other two replies are simulated. Accept the swap, start the handoff, then choose **I received my book**. The final count is three receipts. Reset and try a dropout before approval to see why this table has no fallback.
 
-![A three-book exchange with zero direct swaps, proposed before any reader agrees](docs/images/17-friday.webp)
+![Three phone screens. Mina gives Blue Hour to Theo, Theo gives Red Moon to Jun, and Jun gives The Orchard to Mina.](docs/images/friday-phones.webp)
+
+The upper half shows each reader’s instructions, captured in three separate browser sessions on the local backend. Below, the same reader passes a book to its new owner.
 
 **Act it out with three people.** Print the one-page cards in [English](docs/club/ShelfKnot-Friday-en.pdf) or [简体中文](docs/club/ShelfKnot-Friday-zh.pdf). Keep the reader cards and pass the paper books. One person hosts the room, the other two join on their own phones, and each person checks the one book on their card. Check the sender and recipient before saying yes. The [browser test](tests/browser/live.spec.ts) plays the same three roles with two English screens and one Chinese screen.
 
 ## Try the yellow book
+
+[Watch the four-reader walkthrough](https://youtu.be/6sKZvT3dDC4) for a different ending. Jump to [Jun leaving](https://youtu.be/6sKZvT3dDC4?t=46), [a room in three browsers](https://youtu.be/6sKZvT3dDC4?t=76) or [the checkbox that changes the outcome](https://youtu.be/6sKZvT3dDC4?t=96).
 
 The start page is a working four-reader example. No account, room or database connection is required to try it.
 
