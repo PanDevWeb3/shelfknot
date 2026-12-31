@@ -1,4 +1,4 @@
-2026-12-31T01:53:14.122Z
+2026-12-31T03:09:41.353Z
 $ npx @aws-amplifygen3/adapter-nextjs
 App directory: [project]
 Next.js version : 16.5.3
@@ -13,21 +13,21 @@ Next.js version : 16.5.3
 
 ▲ Next.js 16.5.3 (Turbopack)
   Applying modifyConfig from amplify-nextjs-adapter
-✓ Running next.config.ts took 55ms
+✓ Running next.config.ts took 81ms
 
   Creating an optimized production build ...
-✓ Compiled successfully in 466ms
+✓ Compiled successfully in 295ms
   Running TypeScript ...
-  Finished TypeScript in 1093ms ...
+  Finished TypeScript in 1192ms ...
   Collecting page data using 9 workers ...
   Generating static pages using 9 workers (0/6) ...
   Generating static pages using 9 workers (1/6)
   Generating static pages using 9 workers (2/6)
   Generating static pages using 9 workers (4/6)
-✓ Generating static pages using 9 workers (6/6) in 69ms
+✓ Generating static pages using 9 workers (6/6) in 68ms
   Finalizing page optimization ...
   Running onBuildComplete from amplify-nextjs-adapter
-[nextjs] Build complete. Next.js 16.5.3, build ID: 0t21Scm-3nS8Fyw7GVh-J
+[nextjs] Build complete. Next.js 16.5.3, build ID: [build]
 [nextjs] Accepted native server trace at [project]/.next/next-server.js.nft.json.
 [nextjs] Validating source filepaths...
 [nextjs] Processing static assets...

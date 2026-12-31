@@ -4,6 +4,17 @@ import { demoRoom, type Room } from './room';
 export type Outcome = 'pair' | 'three' | 'four' | 'none';
 export type Catalogue = Record<Outcome, number[]>;
 
+export const FRIDAY_CLUB = 'Friday Book Club';
+
+// The short film stops at the three original readers. Each person
+// brings one copy and accepts only their first choice.
+export function fridayRoom(): Room {
+  const room = demoRoom();
+  const readers = room.readers.filter((reader) => reader.id !== 'eli');
+  for (const reader of readers) reader.wishes = reader.first ? [reader.first] : [];
+  return { ...room, name: FRIDAY_CLUB, readers, roster: readers.length };
+}
+
 // The two bits for each reader name the owner of one acceptable copy.
 // Picking one's own index encodes "nothing" and never creates a self edge.
 export function exampleRoom(key: number): Room {

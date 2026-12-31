@@ -14,7 +14,7 @@ import {
   type Command,
   type Failure,
 } from '@/lib/room';
-import { exampleRoom } from '@/lib/examples';
+import { exampleRoom, FRIDAY_CLUB, fridayRoom } from '@/lib/examples';
 import type { Session, Invitation } from '@/lib/protocol';
 
 export type Translate = (english: string, chinese: string) => string;
@@ -135,11 +135,14 @@ export function useClub(code?: string) {
     const query = new URLSearchParams(location.search);
     if (query.get('examples') === '1') setSheet('examples');
     const key = query.get('table');
+    if (key === 'friday') setSample(fridayRoom());
     if (key && /^\d{1,3}$/.test(key) && Number(key) < 256) setSample(exampleRoom(Number(key)));
   }, [demo]);
   const latest = useRef<Session | undefined>(undefined);
   const working = useRef(false);
   const room = session?.room ?? sample;
+  const friday = demo && room.name === FRIDAY_CLUB;
+  const clubName = demo ? lang.t(room.name, friday ? '周五读书会' : '周日读书会') : room.name;
   const actor = session?.actor ?? sample.host;
   const host = actor === room.host;
   const active = activeReaders(room);
@@ -245,7 +248,7 @@ export function useClub(code?: string) {
     setIndex(id);
     setShowConsent(true);
   }
-  function tryTable(key?: number) {
+  function tryTable(key?: number | 'friday') {
     if (!demo) return;
     const next = new URL(location.href);
     next.searchParams.delete('examples');
@@ -254,14 +257,14 @@ export function useClub(code?: string) {
     // Some file viewers prohibit updating the URL of a local document.
     if (next.href !== location.href && location.protocol !== 'file:')
       history.replaceState(null, '', next);
-    setSample(key === undefined ? demoRoom() : exampleRoom(key));
+    setSample(key === undefined ? demoRoom() : key === 'friday' ? fridayRoom() : exampleRoom(key));
     setSelected('mina');
     focusLoop(1);
     open(null);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
   function reset() {
-    tryTable();
+    tryTable(friday ? 'friday' : undefined);
   }
   async function send(command: Command, as?: string) {
     if (working.current) return false;
@@ -326,6 +329,8 @@ export function useClub(code?: string) {
   return {
     ...lang,
     demo,
+    friday,
+    clubName,
     code,
     actor,
     host,

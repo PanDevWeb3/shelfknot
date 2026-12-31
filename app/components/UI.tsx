@@ -73,6 +73,7 @@ export function Alert() {
 export function Header() {
   const {
     room,
+    clubName,
     active,
     subject,
     demo,
@@ -108,11 +109,9 @@ export function Header() {
           <button
             className="club-button"
             onClick={() => open('club')}
-            aria-label={
-              (demo ? t(room.name, '周日读书会') : room.name) + t(' · Club menu', ' · 读书会菜单')
-            }
+            aria-label={clubName + t(' · Club menu', ' · 读书会菜单')}
           >
-            <span dir="auto">{demo ? t(room.name, '周日读书会') : room.name}</span>
+            <span dir="auto">{clubName}</span>
             <ChevronDown aria-hidden="true" />
           </button>
           {demo && (

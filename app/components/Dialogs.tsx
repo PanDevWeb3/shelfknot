@@ -85,14 +85,15 @@ function MenuItem({
   );
 }
 function ClubMenu() {
-  const { t, demo, room, open, active, me, host, reset, session } = useDesk();
+  const { t, demo, room, clubName, friday, tryTable, open, active, me, host, reset, session } =
+    useDesk();
   const mine = loopOf(room, me.id);
   return (
     <div className="form-stack">
       <Eyebrow>
         {demo ? t('Demo · simulated readers', '演示 · 模拟读者') : t('Live club', '真实活动')}
       </Eyebrow>
-      <h2>{demo ? t(room.name, '周日读书会') : room.name}</h2>
+      <h2>{clubName}</h2>
       {!demo && (
         <p>
           {me.name} · {host ? t('Host', '主持人') : t('Reader', '读者')}
@@ -132,6 +133,13 @@ function ClubMenu() {
           </MenuItem>
         )}
         {demo && (
+          <MenuItem icon={<BookOpen />} action={() => tryTable(friday ? undefined : 'friday')}>
+            {friday
+              ? t('Try the four-reader swap', '试试四人换书')
+              : t('Try the three-reader swap', '试试三人换书')}
+          </MenuItem>
+        )}
+        {demo && (
           <MenuItem icon={<ChartNoAxesColumn />} action={() => open('examples')}>
             {t('Explore 256 examples', '探索 256 种组合')}
           </MenuItem>
@@ -166,7 +174,7 @@ function ClubMenu() {
 }
 
 function About() {
-  const { t, demo, open } = useDesk();
+  const { t, demo, open, friday } = useDesk();
   return (
     <div className="form-stack about">
       <Eyebrow>{t('How to swap', '换书指南')}</Eyebrow>
@@ -202,7 +210,11 @@ function About() {
       </ol>
       {demo && (
         <Note>
-          <strong>{t('Try the four-reader demo', '体验四人演示')}</strong>
+          <strong>
+            {friday
+              ? t('Try the three-reader demo', '体验三人演示')
+              : t('Try the four-reader demo', '体验四人演示')}
+          </strong>
           <small>
             {t(
               'Select a cover, change a pick or simulate a dropout. Other readers are simulated. Refreshing resets the demo.',

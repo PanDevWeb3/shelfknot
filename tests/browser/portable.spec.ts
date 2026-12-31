@@ -2,6 +2,19 @@ import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 
+test('the film can be replayed from a local file without a server', async ({ page, context }) => {
+  await context.setOffline(true);
+  const url = pathToFileURL(resolve('out/ShelfKnot.html'));
+  url.searchParams.set('table', 'friday');
+  await page.goto(url.href);
+  await expect(page.getByRole('checkbox')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Find a group swap' }).click();
+  await expect(page.getByText('3 of 3', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Ask all three to confirm' }).click();
+  await expect(page.getByText('From Jun')).toBeVisible();
+  await expect(page.getByText('To Theo')).toBeVisible();
+});
+
 test('the standalone file works with the network disabled and never contacts a server', async ({
   page,
   context,

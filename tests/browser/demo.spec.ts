@@ -12,6 +12,44 @@ test.beforeEach(async ({ page }) => {
   await page.evaluate(() => document.fonts.ready);
 });
 
+test('Friday film table works through receipts, reset, withdrawal and a switch back to Sunday', async ({
+  page: p,
+}) => {
+  const failures: string[] = [];
+  p.on('pageerror', (error) => failures.push(error.message));
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.goto('/?table=friday');
+  await expect(p.getByRole('checkbox')).toHaveCount(2);
+  await expect(p.getByRole('checkbox', { name: 'The Orchard from Jun' })).toBeChecked();
+  await expect(p.locator('.board .book img')).toHaveCount(3);
+  await match(p);
+  await expect(p.getByText('3 of 3', { exact: true })).toBeVisible();
+  await go(p, 'Ask all three to confirm');
+  await expect(p.getByText('To Theo')).toBeVisible();
+  await expect(p.getByText('From Jun')).toBeVisible();
+  await go(p, 'Accept this swap');
+  await go(p, 'Start the handoff');
+  await go(p, 'I received my book');
+  await expect(p.locator('dd')).toHaveText(['0', '3', '3', '3']);
+  await go(p, 'Reset demo');
+  await expect(p.getByRole('checkbox')).toHaveCount(2);
+  await match(p);
+  await go(p, 'Simulate a dropout');
+  await expect(title(p)).toContainText('No new loop.');
+  await expect(p.getByText('No books should move.')).toBeVisible();
+  await go(p, '切换为中文');
+  await go(p, 'ShelfKnot 菜单');
+  await expect(p.getByRole('dialog')).toContainText('周五读书会');
+  await go(p, '试试四人换书');
+  await expect(p.getByRole('checkbox')).toHaveCount(3);
+  await expect(p).not.toHaveURL(/table=friday/);
+  await go(p, 'ShelfKnot 菜单');
+  await go(p, '试试三人换书');
+  await expect(p).toHaveURL(/table=friday/);
+  await expect(p.getByRole('checkbox')).toHaveCount(2);
+  expect(failures).toEqual([]);
+});
+
 test('zero pairs, repaired loop, fresh consent, receipt, reset', async ({ page: p }) => {
   await expect(p.getByText('No two readers match.')).toBeVisible();
   await match(p);

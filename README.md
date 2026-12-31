@@ -8,6 +8,14 @@
 
 The short film has English and Simplified Chinese captions. Jump to [the three-person exchange](https://youtu.be/6sKZvT3dDC4?t=33), [a live room on three browsers](https://youtu.be/6sKZvT3dDC4?t=76) or [the choice that changes the ending](https://youtu.be/6sKZvT3dDC4?t=96).
 
+## Play the Friday Book Club swap
+
+Tap the ShelfKnot logo and choose **Try the three-reader swap**, or start at `/?table=friday`. Mina wants *The Orchard*, Theo wants *Blue Hour* and Jun wants *Red Moon*. Only those three books are on the table. You can change the picks by selecting any reader’s cover.
+
+Choose **Find a group swap**, then **Ask all three to confirm**. [On Mina’s phone](docs/images/19-friday-consent.webp), check that your book goes to Theo and the book you want comes from Jun. The other two replies are simulated. Accept the swap, start the handoff, then choose **I received my book**. The final count is three receipts. Reset and try a dropout before approval to see why this table has no fallback.
+
+![A three-book exchange with zero direct swaps, proposed before any reader agrees](docs/images/17-friday.webp)
+
 ## Try the yellow book
 
 The start page is a working four-reader example. No account, room or database connection is required to try it.
@@ -48,6 +56,7 @@ Open the address Next.js prints, normally [localhost:3000](http://localhost:3000
 | Path | What opens |
 | --- | --- |
 | `/` | Editable four-reader story in English or the last chosen language |
+| `/?table=friday` | Three-reader story with Mina, Theo and Jun |
 | `/?lang=zh` | Simplified Chinese interface |
 | `/?examples=1` | Explore all 256 ways four people can each select one other book or none |
 | `/?table=147` | A four-way exchange that no pair or trio can complete |

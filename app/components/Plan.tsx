@@ -51,6 +51,7 @@ export function Stats() {
 function NoPlan() {
   const { room, demo, t, send, open, host, active } = useDesk();
   const left = room.change && byId(room, room.change.left);
+  const alternate = demo && active.find((reader) => reader.id === 'eli');
   return (
     <div className="panel-body">
       <Round />
@@ -74,13 +75,13 @@ function NoPlan() {
       {demo &&
       left?.id === 'jun' &&
       byId(room, 'mina').active &&
-      byId(room, 'eli').active &&
-      !byId(room, 'mina').wishes.includes('eli') ? (
+      alternate &&
+      !byId(room, 'mina').wishes.includes(alternate.id) ? (
         <Note>
           <strong>
             {t(
-              byId(room, 'mina').name + ' didn’t pick ' + byId(room, 'eli').title + '.',
-              byId(room, 'mina').name + ' 没有选《' + byId(room, 'eli').title + '》。',
+              byId(room, 'mina').name + ' didn’t pick ' + alternate.title + '.',
+              byId(room, 'mina').name + ' 没有选《' + alternate.title + '》。',
             )}
           </strong>
           <small>{t('Nobody has to accept a substitute.', '无需接受自己没有选过的书。')}</small>

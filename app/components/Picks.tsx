@@ -5,11 +5,11 @@ import { useDesk } from './desk-state';
 import type { Reader } from '@/lib/room';
 
 export function Picks() {
-  const { room, active, subject, send, demo, t, host, open, busy, offline, me } = useDesk();
+  const { room, active, subject, send, demo, friday, t, host, open, busy, offline, me } = useDesk();
   const { name, id, first, wishes, ready } = subject;
   const options = active.filter((r) => r.id !== id);
   // Keep rows still while checking or re-ranking books.
-  if (demo && id === 'mina')
+  if (demo && !friday && id === 'mina')
     options.sort(
       (a, b) => ['jun', 'eli', 'theo'].indexOf(a.id) - ['jun', 'eli', 'theo'].indexOf(b.id),
     );
@@ -73,7 +73,8 @@ export function Picks() {
             const checked = wishes.includes(b.id);
             const favorite = first === b.id;
             const label = t(b.title + ' from ' + b.name, b.name + ' 的《' + b.title + '》');
-            const showOwner = !demo || options.filter((r) => r.title === b.title).length > 1;
+            const showOwner =
+              !demo || friday || options.filter((r) => r.title === b.title).length > 1;
             return (
               <div className="wish" key={b.id}>
                 <label>
