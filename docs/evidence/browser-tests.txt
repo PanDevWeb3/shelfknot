@@ -55,3 +55,14 @@ Running 4 tests using 1 worker
   ✓  3 [chromium] › tests/browser/http.spec.ts:122:1 › a join is additive while changing a previously selected copy invalidates the old choice (62ms)
   ✓  4 [chromium] › tests/browser/http.spec.ts:160:1 › 12 simultaneous seats keep duplicate titles separate across six independent swaps (352ms)
   4 passed (931ms)
+
+2026-12-31T03:27:27.731Z
+Friday Book Club / three isolated sessions / local production build / Amplify local PostgreSQL
+Two English seats and one Simplified Chinese seat. One additional test run on each engine.
+Running 2 tests using 1 worker
+  ✓  1 [chromium] › tests/browser/live.spec.ts:127:1 › Friday Book Club in a real room gives three readers their first picks and three receipts (32.7s)
+  ✓  2 [webkit] › tests/browser/live.spec.ts:127:1 › Friday Book Club in a real room gives three readers their first picks and three receipts (32.4s)
+  2 passed (1.1m)
+Running 1 test using 1 worker
+  ✓  1 [firefox] › tests/browser/live.spec.ts:127:1 › Friday Book Club in a real room gives three readers their first picks and three receipts (33.1s)
+  1 passed (35.1s)

@@ -20,9 +20,10 @@ The setup ran `aws amplifygen3 local init --type fullstack --app shelfknot`, the
 ## What passed
 
 - 21 model and service tests, including all 4,096 four-reader selection graphs, 16,384 single departures from those graphs and contention among 12 readers.
-- 17 Chromium, 10 WebKit and 10 Firefox test executions. The 7 Chromium-only checks are an automated accessibility scan, the viewport matrix, a print and offline recovery check, and four local API checks. The second and third browser projects intentionally skip those duplicates.
+- 18 Chromium, 11 WebKit and 11 Firefox test executions. The 7 Chromium-only checks are an automated accessibility scan, the viewport matrix, a print and offline recovery check, and four local API checks. The second and third browser projects intentionally skip those duplicates.
 - All three browsers ran against a local Next.js production build using Amplify’s local PostgreSQL. Firefox ran in the official Playwright Linux container. Separate contexts simulate different readers on the same computer.
 - Friday Book Club is covered from the URL through the final receipt. Tests also check the three-reader dropout, the switch back to the four-reader demo, and the portable file with networking disabled.
+- A separate [test with three isolated sessions](../../tests/browser/live.spec.ts) repeats Friday Book Club in a real room on each engine. Mina and Theo use English. Jun uses Chinese. Each reader sees only their own full choices. The test checks every incoming and outgoing name, the zero direct swaps and three first picks, then goes from zero to three receipts one reader at a time.
 - The four local HTTP checks also passed against the self-contained `.amplify/compute/default` output copied outside the checkout and connected to local PostgreSQL.
 - Print tests produced one A4 page per language. The resulting QR codes decoded to the intended local invitations. Their PDFs are excluded from source control.
 

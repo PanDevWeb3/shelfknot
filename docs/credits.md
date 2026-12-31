@@ -2,6 +2,8 @@
 
 The exchange engine, room rules, interface, geometric motifs and application code are part of ShelfKnot. See the [project license](../LICENSE). The example titles and readers are fictional. Four jacket images and the editorial illustration were generated for this project. [Art direction](cover-art.md) records the process.
 
+The Friday Book Club role cards pair the original book jackets with stills of three fictional readers modeled and rendered in Blender for ShelfKnot. The reader cards stay with the participants. Each book is a separate cutout.
+
 | Component | Terms |
 | --- | --- |
 | Next.js and React | [Next.js MIT](licenses/Next.txt) and [React MIT](licenses/React.txt) |

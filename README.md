@@ -16,6 +16,8 @@ Choose **Find a group swap**, then **Ask all three to confirm**. [On Mina’s ph
 
 ![A three-book exchange with zero direct swaps, proposed before any reader agrees](docs/images/17-friday.webp)
 
+**Act it out with three people.** Print the one-page cards in [English](docs/club/ShelfKnot-Friday-en.pdf) or [简体中文](docs/club/ShelfKnot-Friday-zh.pdf). Keep the reader cards and pass the paper books. One person hosts the room, the other two join on their own phones, and each person checks the one book on their card. Check the sender and recipient before saying yes. The [browser test](tests/browser/live.spec.ts) plays the same three roles with two English screens and one Chinese screen.
+
 ## Try the yellow book
 
 The start page is a working four-reader example. No account, room or database connection is required to try it.

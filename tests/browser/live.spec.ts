@@ -121,3 +121,100 @@ test('four isolated readers coordinate, repair a stale offer and pause a partial
     await Promise.all(contexts.map((c) => c.close()));
   }
 });
+
+// The three readers, books and handoff order in the Friday Book Club film.
+// The two guests use separate browser sessions, never the host's demo controls.
+test('Friday Book Club in a real room gives three readers their first picks and three receipts', async ({
+  browser,
+  baseURL,
+}) => {
+  test.setTimeout(95000);
+  const phone = (width: number) =>
+    browser.newPage({ baseURL, reducedMotion: 'reduce', viewport: { width, height: 844 } });
+  const people = await Promise.all([phone(390), phone(375), phone(430)]);
+  const [mina, theo, jun] = people;
+  const names = ['Mina', 'Theo', 'Jun'];
+  const books = ['Blue Hour', 'Red Moon', 'The Orchard'];
+  const langs = ['en', 'en', 'zh'];
+  const ui = (index: number, en: string, zh: string) => (langs[index] === 'zh' ? zh : en);
+  async function describeBook(p: Page, i: number) {
+    await enter(p, ui(i, 'Your nickname', '你的昵称'), names[i]);
+    await enter(p, ui(i, 'Book you’re bringing', '你带来的书'), books[i]);
+  }
+  try {
+    await mina.goto('/?table=friday');
+    await expect(mina.getByRole('checkbox')).toHaveCount(2);
+    await act(mina, 'Invite');
+    await enter(mina, 'Club name', 'Friday Book Club');
+    await describeBook(mina, 0);
+    await act(mina, 'Create & invite');
+    const code = (await mina.locator('.big-code').innerText()).replace(/ /g, '');
+    await act(mina, 'Close');
+    const read = async (p: Page) =>
+      (await (await p.request.get('/api/rooms/' + code)).json()) as Session;
+    for (const i of [1, 2]) {
+      const p = people[i];
+      await p.goto('/room/' + code + '?lang=' + langs[i]);
+      await describeBook(p, i);
+      await act(p, ui(i, 'Join this club', '加入读书会'));
+      await expect(p.getByRole('checkbox')).toHaveCount(i);
+    }
+    for (const i of [0, 2, 1]) {
+      const p = people[i];
+      const j = (i + 2) % 3;
+      await expect(p.getByRole('checkbox')).toHaveCount(2);
+      const name = ui(i, books[j] + ' from ' + names[j], names[j] + ' 的《' + books[j] + '》');
+      const pick = p.getByRole('checkbox', { name, exact: true });
+      await expect(pick).not.toBeChecked();
+      await pick.check();
+      await act(p, ui(i, 'I’m ready', '我选好了'));
+    }
+    await expect(mina.getByText('3 of 3 ready')).toBeVisible();
+    const sessions = await Promise.all(people.map(read));
+    const ids = sessions.map((s) => s.actor);
+    expect(new Set(ids).size).toBe(3);
+    for (const [i, s] of sessions.entries()) {
+      for (const reader of s.room.readers) {
+        const mine = reader.id === s.actor;
+        const wanted = ids[(i + 2) % 3];
+        expect(reader.first).toBe(mine ? wanted : null);
+        expect(reader.wishes).toEqual(mine ? [wanted] : []);
+      }
+    }
+    await act(mina, 'Find a group swap');
+    await expect(btn(mina, 'Ask all three to confirm')).toBeVisible();
+    const result = (await read(mina)).room;
+    expect(result.direct).toBe(0);
+    expect(result.favorites).toBe(3);
+    expect(result.loops[0].order).toEqual(ids);
+    await act(mina, 'Ask all three to confirm');
+    for (const [i, p] of people.entries()) {
+      const handoff = p.locator('.handoff strong');
+      await expect(handoff).toHaveText([
+        ui(i, 'To ', '交给 ') + names[(i + 1) % 3],
+        ui(i, 'From ', '来自 ') + names[(i + 2) % 3],
+      ]);
+      await expect(p.locator('.wish-confirm')).toContainText(books[(i + 2) % 3]);
+    }
+    await act(theo, 'Accept this swap');
+    await act(jun, '同意换书');
+    await expect(mina.getByText('2 of 3 confirmed')).toBeVisible();
+    await expect(btn(mina, 'Start the handoff')).not.toBeVisible();
+    await act(mina, 'Accept this swap');
+    await expect(headline(jun)).toHaveText('全员已同意。');
+    await expect(btn(theo, 'I received my book')).not.toBeVisible();
+    await act(mina, 'Start the handoff');
+    await act(mina, 'Start passing books');
+    await act(theo, 'I received my book');
+    await expect(mina.getByText('1 of 3 received')).toBeVisible();
+    await act(jun, '我已收到这本书');
+    await expect(mina.getByText('2 of 3 received')).toBeVisible();
+    await act(mina, 'I received my book');
+    for (const [i, p] of people.entries()) {
+      await expect(headline(p)).toHaveText(ui(i, 'Books in new hands.', '书已交到新主人手中。'));
+      await expect(p.locator('dd')).toHaveText(['0', '3', '3', '3']);
+    }
+  } finally {
+    await Promise.all(people.map((p) => p.close()));
+  }
+});

@@ -1,4 +1,4 @@
-2026-12-31T03:09:41.347Z
+2026-12-31T03:27:27.733Z
 $ npm run verify
 
 > shelfknot@1.0.0 verify
@@ -18,30 +18,30 @@ All matched files use Prettier code style!
 > shelfknot@1.0.0 test
 > tsx --test tests/*.test.ts
 
-✔ the film table gives all three readers their first choice and has no backup copy (1.5645ms)
-✔ the interactive examples cover every single-pick table exactly once (7.558417ms)
+✔ the film table gives all three readers their first choice and has no backup copy (1.456667ms)
+✔ the interactive examples cover every single-pick table exactly once (6.168625ms)
 Profiles, not people or real meetings { pair: 93, tripleOnly: 32, quadOnly: 6, none: 125 }
-Complete graph with 12 readers took 2.91 ms in this run
-✔ the story has two feasible triples and prefers the one with three first picks (1.092042ms)
-✔ all 256 four-reader profiles with at most one acceptable title per reader (5.969209ms)
-✔ every one of 4,096 four-person multi-select graphs agrees with an independent permutation search (76.701375ms)
-✔ seeded profiles of up to eight readers with optional first picks (36.492959ms)
-✔ a complete twelve-person room is deterministic and preserves old handoffs on a tie (18.971167ms)
+Complete graph with 12 readers took 3.19 ms in this run
+✔ the story has two feasible triples and prefers the one with three first picks (1.116042ms)
+✔ all 256 four-reader profiles with at most one acceptable title per reader (2.965167ms)
+✔ every one of 4,096 four-person multi-select graphs agrees with an independent permutation search (67.775375ms)
+✔ seeded profiles of up to eight readers with optional first picks (28.057ms)
+✔ a complete twelve-person room is deterministic and preserves old handoffs on a tie (8.457459ms)
 Simulated departures, replacement groups and unmodified groups { cases: 16384, repaired: 4332, kept: 5652 }
-✔ every single departure in all 4,096 four-reader checklists respects previous decisions (356.383041ms)
-✔ a repaired proposal is fresh and requires consent even from returning participants (2.789083ms)
-✔ a reader who did not choose Paper Birds is never silently given it (0.216625ms)
-✔ old offers cannot survive reopening or a new match (0.170333ms)
-✔ only the damaged group and waitlist are rematched (0.2135ms)
-✔ consent is distinct from receipt and the host cannot sign on somebody else’s behalf (0.394333ms)
-✔ the server never exposes others’ wishlists, even to the host (0.743125ms)
-✔ a copy change invalidates previous picks, and duplicate titles remain distinct (0.1645ms)
-✔ validates roster, names, roles, self trades and inputs (0.374959ms)
-✔ a new arrival cannot silently clear an in-flight choice for an existing book (0.121334ms)
-✔ a former guest cannot follow the remaining group, while a host who sits out can still coordinate (0.186625ms)
-✔ all 12 sessions can edit from one revision without losing a reader or a choice (16.439542ms)
-✔ a pick in flight survives a join, but stays invalid if a copy changes (0.917ms)
-✔ a code is an invitation, a session grants one seat and all access expires (0.970542ms)
+✔ every single departure in all 4,096 four-reader checklists respects previous decisions (343.81475ms)
+✔ a repaired proposal is fresh and requires consent even from returning participants (1.934958ms)
+✔ a reader who did not choose Paper Birds is never silently given it (0.210791ms)
+✔ old offers cannot survive reopening or a new match (0.161375ms)
+✔ only the damaged group and waitlist are rematched (0.205ms)
+✔ consent is distinct from receipt and the host cannot sign on somebody else’s behalf (0.3935ms)
+✔ the server never exposes others’ wishlists, even to the host (0.08825ms)
+✔ a copy change invalidates previous picks, and duplicate titles remain distinct (0.35475ms)
+✔ validates roster, names, roles, self trades and inputs (0.368416ms)
+✔ a new arrival cannot silently clear an in-flight choice for an existing book (0.129708ms)
+✔ a former guest cannot follow the remaining group, while a host who sits out can still coordinate (0.18525ms)
+✔ all 12 sessions can edit from one revision without losing a reader or a choice (12.395584ms)
+✔ a pick in flight survives a join, but stays invalid if a copy changes (0.561959ms)
+✔ a code is an invitation, a session grants one seat and all access expires (0.389333ms)
 ℹ tests 21
 ℹ suites 0
 ℹ pass 21
@@ -49,4 +49,4 @@ Simulated departures, replacement groups and unmodified groups { cases: 16384, r
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 442.344166
+ℹ duration_ms 438.011875
