@@ -1,0 +1,52 @@
+{
+  "name": "shelfknot",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Find a fair book swap, even when two readers can't trade.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "export:demo": "node scripts/export-demo.mjs",
+    "format:check": "prettier --check app lib scripts server tests next.config.ts playwright.config.ts tsconfig.json package.json",
+    "verify": "npm run typecheck && npm run format:check && npm test",
+    "pretest:e2e": "npm run export:demo"
+  },
+  "dependencies": {
+    "@aws-amplifygen3/auth-js": "^1.0.0",
+    "@aws-amplifygen3/backend-client-js": "^1.0.0",
+    "@aws-amplifygen3/db-js": "^1.0.0",
+    "@aws-amplifygen3/postgrest-js": "^1.0.0",
+    "@fontsource-variable/dm-sans": "^6.0.2",
+    "@fontsource-variable/source-serif-4": "^6.0.3",
+    "lucide-react": "^1.97.0",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@aws-amplifygen3/adapter-nextjs": "^1.1.1",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "better-auth": "1.7.32"
+  }
+}

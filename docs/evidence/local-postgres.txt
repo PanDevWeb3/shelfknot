@@ -1,0 +1,7 @@
+2026-12-31T01:52:47Z
+$ aws amplifygen3 local migration list
+{"ok": true, "data": {"target": "local", "migrations": [{"id": "20261231004735_private_shelfknot_rooms", "name": "private_shelfknot_rooms", "applied": "yes", "applied_at": "2026-12-31 00:49:25.241001+00", "drift": null}], "applied": ["20261231004735_private_shelfknot_rooms"], "pending": []}}
+$ aws amplifygen3 local db query "select has_table_privilege('anon', 'public.swap_rooms', 'SELECT') as public_read, has_table_privilege('authenticated','public.swap_rooms','UPDATE') as signed_client_write, relrowsecurity from pg_class where relname='swap_rooms'"
+[{"public_read": "f", "signed_client_write": "f", "relrowsecurity": "t"}]
+$ aws amplifygen3 local db lint
+[{"schema": "public", "object": "swap_rooms", "line": "", "level": "warning", "lint": "no_api_grant", "message": "neither anon nor authenticated has a privilege on it, so every Data API request on it fails with permission denied (42501); GRANT SELECT, INSERT, UPDATE, DELETE ON public.swap_rooms TO authenticated (with row level security policies), or ignore this if the Data API is not meant to reach it"}]

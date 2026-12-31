@@ -1,0 +1,19 @@
+# Local testing, CI reports and source-only documentation
+tests/
+docs/
+playwright.config.ts
+*.tsbuildinfo
+.env*
+.git/
+.local/
+.next/
+test-results/
+playwright-report/
+coverage/
+*.sqlite*
+*.log
+*.pem
+.secrets/
+amplify.local.json
+scripts/
+out/

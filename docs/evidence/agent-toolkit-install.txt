@@ -1,0 +1,14 @@
+2026-12-31T00:44:30Z
+aws-cli/2.44.11 Python/3.14.11 Darwin/27.3.0 exe/arm64
+$ aws agent-toolkit add-skill --skill-name aws-amplify --agent codex
+  Installed aws-amplify (v3) to Codex — ~/.agents/skills/.
+$ aws agent-toolkit list-installed-skills --agent codex
+{
+    "skills": [
+        {
+            "agent": "Codex",
+            "name": "aws-amplify",
+            "path": "~/.agents/skills/aws-amplify/SKILL.md"
+        }
+    ]
+}
